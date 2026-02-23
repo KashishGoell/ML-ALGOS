@@ -6,13 +6,10 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import silhouette_score
 from sklearn.decomposition import PCA
 
-print("\n==============================================")
-print("        COMPLETE FUZZY C-MEANS CLUSTERING")
-print("==============================================\n")
 
-# ==========================================================
+
 # ======================= IRIS DATASET =====================
-# ==========================================================
+
 
 print("----- IRIS DATASET -----\n")
 
@@ -60,12 +57,8 @@ plt.ylabel("PCA Component 2")
 plt.show()
 
 
-print("\n==============================================\n")
 
-
-# ==========================================================
 # ================== MALL CUSTOMER DATASET =================
-# ==========================================================
 
 print("----- MALL CUSTOMER DATASET -----\n")
 
@@ -104,6 +97,3 @@ plt.ylabel("Spending Score (scaled)")
 plt.show()
 
 
-print("\n==============================================")
-print("       FUZZY CLUSTERING COMPLETE")
-print("==============================================\n")

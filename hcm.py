@@ -7,13 +7,8 @@ from sklearn.metrics import silhouette_score
 from scipy.cluster.hierarchy import dendrogram, linkage
 from sklearn.decomposition import PCA
 
-print("\n==============================================")
-print("        HIERARCHICAL CLUSTERING (HCM)")
-print("==============================================\n")
-
-# ==========================================================
 # ======================= IRIS DATASET =====================
-# ==========================================================
+
 
 print("----- IRIS DATASET -----\n")
 
@@ -63,9 +58,9 @@ plt.show()
 print("\n==============================================\n")
 
 
-# ==========================================================
+
 # ================== MALL CUSTOMER DATASET =================
-# ==========================================================
+
 
 print("----- MALL CUSTOMER DATASET -----\n")
 
@@ -104,6 +99,3 @@ plt.xlabel("Annual Income (scaled)")
 plt.ylabel("Spending Score (scaled)")
 plt.show()
 
-print("\n==============================================")
-print("       HIERARCHICAL CLUSTERING COMPLETE")
-print("==============================================\n")

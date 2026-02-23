@@ -1,17 +1,9 @@
 import pandas as pd
-import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import r2_score
 
-print("\n==============================================")
-print("      COMPLETE REGRESSION ANALYSIS")
-print("==============================================\n")
-
-# ============================================================
-# FUNCTION TO RUN ALL REGRESSION TYPES
-# ============================================================
 
 def run_regressions(X_simple, X_multiple, y, dataset_name):
     print(f"\n===== {dataset_name} =====\n")
@@ -69,9 +61,7 @@ def run_regressions(X_simple, X_multiple, y, dataset_name):
     print("\n----------------------------------------------\n")
 
 
-# ============================================================
 # ================== AMES HOUSING ============================
-# ============================================================
 
 ames = pd.read_csv("train.csv")
 
@@ -85,15 +75,13 @@ y_ames = ames['SalePrice']
 run_regressions(X_simple_ames, X_multiple_ames, y_ames, "AMES HOUSING DATASET")
 
 
-# ============================================================
 # ================== NYC TAXI ================================
-# ============================================================
 
 nyc = pd.read_csv("taxi_tripdata.csv", low_memory=False)
 
 # Convert datetime
-nyc['lpep_pickup_datetime'] = pd.to_datetime(nyc['lpep_pickup_datetime'])
-nyc['lpep_dropoff_datetime'] = pd.to_datetime(nyc['lpep_dropoff_datetime'])
+nyc['lpep_pickup_datetime'] = pd.to_datetime(nyc['lpep_pickup_datetime'], errors='coerce')
+nyc['lpep_dropoff_datetime'] = pd.to_datetime(nyc['lpep_dropoff_datetime'], errors='coerce')
 
 # Create trip duration
 nyc['trip_duration'] = (
@@ -103,24 +91,22 @@ nyc['trip_duration'] = (
 # Remove unrealistic values
 nyc = nyc[(nyc['trip_duration'] > 0) & (nyc['trip_duration'] <= 180)]
 
-# Drop null fares
-nyc = nyc.dropna(subset=['fare_amount', 'trip_distance'])
-
 # Create hour feature
 nyc['pickup_hour'] = nyc['lpep_pickup_datetime'].dt.hour
 
-# Fill passenger_count if missing
+# Fill passenger_count properly (NO chained assignment)
 if 'passenger_count' in nyc.columns:
-    nyc['passenger_count'].fillna(nyc['passenger_count'].median(), inplace=True)
+    nyc['passenger_count'] = nyc['passenger_count'].fillna(
+        nyc['passenger_count'].median()
+    )
 
 nyc_features = ['trip_distance', 'passenger_count', 'pickup_hour']
+
+# Drop any remaining NaN values
+nyc = nyc.dropna(subset=nyc_features + ['fare_amount'])
 
 X_simple_nyc = nyc[['trip_distance']]
 X_multiple_nyc = nyc[nyc_features]
 y_nyc = nyc['fare_amount']
 
 run_regressions(X_simple_nyc, X_multiple_nyc, y_nyc, "NYC TAXI DATASET")
-
-print("==============================================")
-print("        REGRESSION ANALYSIS COMPLETE")
-print("==============================================\n")
